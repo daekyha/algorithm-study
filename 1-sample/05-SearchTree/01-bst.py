@@ -9,36 +9,30 @@ class BST:
     def __init__(self):
         self.root = None
 
-
     # --------------------------------
     # INSERT
     # --------------------------------
     def insert(self, key):
         self.root = self._insert_recursive(self.root, key)
 
-
     def _insert_recursive(self, node, key):
-
         # 빈 위치에 새로운 노드 삽입
         if node is None:
             return TreeNode(key)
 
         if key < node.key:
             node.left = self._insert_recursive(node.left, key)
-
         elif key > node.key:
             node.right = self._insert_recursive(node.right, key)
 
         # 중복 key는 삽입하지 않음
         return node
 
-
     # --------------------------------
     # DELETE
     # --------------------------------
     def delete(self, key):
         self.root = self._delete_recursive(self.root, key)
-
 
     def _delete_recursive(self, node, key):
 
@@ -72,12 +66,9 @@ class BST:
             node.key = successor.key
 
             # successor 노드 삭제
-            node.right = self._delete_recursive(
-                node.right, successor.key
-            )
+            node.right = self._delete_recursive(node.right, successor.key)
 
         return node
-
 
     # --------------------------------
     # Minimum node
@@ -89,7 +80,6 @@ class BST:
 
         return node
 
-
     # --------------------------------
     # Inorder Traversal
     # --------------------------------
@@ -97,13 +87,13 @@ class BST:
         self._inorder_recursive(self.root)
         print()
 
-
     def _inorder_recursive(self, node):
 
         if node is not None:
             self._inorder_recursive(node.left)
             print(node.key, end=" ")
             self._inorder_recursive(node.right)
+
 
 if __name__ == "__main__":
     tree = BST()
@@ -114,17 +104,14 @@ if __name__ == "__main__":
     tree.inorder()
     # 20 30 40 50 60 70 80
 
-
-    tree.delete(20)     # 자식 없음
+    tree.delete(20)  # 자식 없음
     tree.inorder()
     # 30 40 50 60 70 80
 
-
-    tree.delete(30)     # 자식 하나
+    tree.delete(30)  # 자식 하나
     tree.inorder()
     # 40 50 60 70 80
 
-
-    tree.delete(50)     # 자식 둘
+    tree.delete(50)  # 자식 둘
     tree.inorder()
-    # 40 60 70 80                
+    # 40 60 70 80
